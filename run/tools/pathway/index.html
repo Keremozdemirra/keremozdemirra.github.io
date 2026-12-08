@@ -30,14 +30,15 @@
 /* ============================================================
    kit.css
    House visual system for the open instruments at keremozdemir.de
-   Paper palette, Fraunces display, Newsreader body, IBM Plex Mono
-   for every number. No framework, no build step.
+   Paper palette, Fraunces display, Instrument Sans for the text and
+   every number (IBM Plex Mono until 2026-12-08, when the site went to two
+   families and 14 px labels). No framework, no build step.
 
    The host document loads its faces from fonts/fonts.css on this domain,
    and makes no request to anywhere else:
      Fraunces      opsz,wght 9..144 at 300, 400, 500
      Newsreader    ital,opsz,wght 6..72 at 400, 500 and italic 400
-     IBM Plex Mono 400, 500
+     Instrument Sans 400, 500
    Every family here has a real fallback stack, so the page stays legible
    if the fonts never arrive.
    ============================================================ */
@@ -58,7 +59,7 @@
   --rule:       #dcdde0;
   --rule-firm:  #c4c6cb;
   --rule-edge:  #8e9299;   /* control boundaries: 3.07:1 on white */
-  --accent:     #c2371c;
+  --accent:     var(--hue-l);
   --accent-lit: #f0f0ee;
   --flag:       #8c3b1e;
   --flag-lit:   #f3e4de;
@@ -67,7 +68,7 @@
 
   --display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --serif:   "Instrument Sans", -apple-system, "Segoe UI", sans-serif;
-  --mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --mono:    "Instrument Sans", -apple-system, "Segoe UI", sans-serif;
 
   --measure: 66ch;
   --gap:     clamp(1rem, 2.4vw, 1.6rem);
@@ -102,8 +103,8 @@ html.in-frame { --edge: clamp(1.1rem, 5vw, 3.25rem); }
     --rule:       #292b30;
     --rule-firm:  #3a3d43;
     --rule-edge:  #737882;
-    --accent:     #f5694b;
-    --accent-lit: #2a2d33;
+    --accent:     var(--hue-d);
+    --accent-lit: #222428;  /* every section hue clears 4.98:1 on it (2026-12-08) */
     --flag:       #f08a6a;
     --flag-lit:   #2a1a15;
     --good:       #8cc084;
@@ -123,8 +124,8 @@ html.in-frame { --edge: clamp(1.1rem, 5vw, 3.25rem); }
   --rule:       #292b30;
   --rule-firm:  #3a3d43;
   --rule-edge:  #737882;
-  --accent:     #f5694b;
-  --accent-lit: #2a2d33;
+  --accent:     var(--hue-d);
+  --accent-lit: #222428;  /* every section hue clears 4.98:1 on it (2026-12-08) */
   --flag:       #f08a6a;
   --flag-lit:   #2a1a15;
   --good:       #8cc084;
@@ -209,7 +210,7 @@ a:hover { border-bottom-color: var(--accent); }
   margin-bottom: 1.1rem;
 }
 .k-sect > h2 .k-num {
-  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em;
+  font-family: var(--mono); font-size: .875rem; letter-spacing: 0.12em;
   color: var(--faint); vertical-align: 0.4em; margin-right: 0.65rem;
 }
 .k-note { font-size: 0.95rem; color: var(--dim); max-width: 64ch; }
@@ -274,7 +275,7 @@ input[aria-invalid="true"] { border-color: var(--flag); }
   display: inline-flex; align-items: center; gap: 0.5rem;
   background: transparent; color: var(--ink);
   border: 1px solid var(--rule-firm); border-radius: 0;
-  font-family: var(--mono); font-weight: 500; font-size: 0.78rem;
+  font-family: var(--mono); font-weight: 500; font-size: .875rem;
   letter-spacing: 0.1em; text-transform: uppercase;
   padding: 0.62rem 0.95rem; cursor: pointer;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
@@ -290,7 +291,7 @@ input[aria-invalid="true"] { border-color: var(--flag); }
   :root:not([data-theme="light"]) .k-btn-key { color: var(--paper); }
 }
 .k-btn-key:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.k-btn-quiet { border-color: var(--rule); color: var(--dim); font-size: 0.75rem; padding: 0.45rem 0.7rem; }
+.k-btn-quiet { border-color: var(--rule); color: var(--dim); font-size: .875rem; padding: 0.45rem 0.7rem; }
 
 .k-btnbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
 
@@ -303,7 +304,7 @@ input[aria-invalid="true"] { border-color: var(--flag); }
 }
 .k-panel + .k-panel { margin-top: var(--gap); }
 .k-panel > h3, .k-panel-h {
-  font-family: var(--mono); font-weight: 500; font-size: 0.75rem;
+  font-family: var(--mono); font-weight: 500; font-size: .875rem;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
   margin: 0 0 0.75rem;
 }
@@ -316,7 +317,7 @@ input[aria-invalid="true"] { border-color: var(--flag); }
   font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
   line-height: 1.05; color: var(--ink);
 }
-.k-stat .k-unit { font-family: var(--mono); font-size: 0.78rem; color: var(--dim); letter-spacing: 0.05em; }
+.k-stat .k-unit { font-family: var(--mono); font-size: .875rem; color: var(--dim); letter-spacing: 0.05em; }
 
 .k-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 
@@ -362,7 +363,7 @@ input[aria-invalid="true"] { border-color: var(--flag); }
   color: var(--faint);
 }
 .k-source::before {
-  content: "source"; font-family: var(--mono); font-size: 0.75rem;
+  content: "source"; font-family: var(--mono); font-size: .875rem;
   letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--faint); flex: none;
 }
@@ -391,7 +392,7 @@ input[aria-invalid="true"] { border-color: var(--flag); }
 .k-ok > h3, .k-ok .k-panel-h { color: var(--good); }
 
 .k-tag {
-  display: inline-block; font-family: var(--mono); font-size: 0.75rem;
+  display: inline-block; font-family: var(--mono); font-size: .875rem;
   letter-spacing: 0.1em; text-transform: uppercase;
   padding: 0.18rem 0.42rem; border: 1px solid currentColor; line-height: 1.3;
   white-space: nowrap;
@@ -408,7 +409,7 @@ input[aria-invalid="true"] { border-color: var(--flag); }
   font-size: 0.92rem;
 }
 .k-ask li > b {
-  font-family: var(--mono); font-weight: 500; font-size: 0.75rem;
+  font-family: var(--mono); font-weight: 500; font-size: .875rem;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim);
   padding-top: 0.15rem;
 }
@@ -468,7 +469,7 @@ input[aria-invalid="true"] { border-color: var(--flag); }
 }
 .k-time li:first-child { border-top: 0; padding-top: 0; }
 .k-time .k-when {
-  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.03em;
+  font-family: var(--mono); font-size: .875rem; letter-spacing: 0.03em;
   color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 0.15rem;
 }
 .k-time .k-what { font-size: 0.96rem; color: var(--ink); }
@@ -535,6 +536,20 @@ input[aria-invalid="true"] { border-color: var(--flag); }
   }
 }
 
+/* The accent is the colour of the section the instrument belongs to, the
+   values of src/app/globals.css on the site (Kerem, 2026-12-08: no orange,
+   chart colours follow the section). kit.js sets data-hue from the page that
+   embeds the instrument, or from the instrument's own path. */
+:root, :root[data-hue="teal"] { --hue-l: #027a76; --hue-d: #0ca39d; }
+:root[data-hue="indigo"]  { --hue-l: #5063d1; --hue-d: #758cef; }
+:root[data-hue="violet"]  { --hue-l: #8a52c1; --hue-d: #ad7de0; }
+:root[data-hue="amber"]   { --hue-l: #a25c01; --hue-d: #d67d13; }
+:root[data-hue="green"]   { --hue-l: #0a7e3a; --hue-d: #38a65a; }
+:root[data-hue="magenta"] { --hue-l: #b5418a; --hue-d: #d76ead; }
+:root[data-hue="sky"]     { --hue-l: #0c759e; --hue-d: #139dd2; }
+:root[data-hue="olive"]   { --hue-l: #73700e; --hue-d: #9a9607; }
+:root[data-hue="red"]     { --hue-l: #c0283c; --hue-d: #f36b76; }
+
 /* ---------- this instrument's own layer ---------- */
 
 /* The chart is drawn as SVG rather than canvas so that it scales with the
@@ -551,7 +566,7 @@ input[aria-invalid="true"] { border-color: var(--flag); }
   /* The one px font-size on the site, and it belongs here: text inside a
      viewBox is measured in user units and scales with the chart. A rem would
      be scaled a second time by the viewBox and would only fit at one width. */
-  font-family: var(--mono); font-size: 10px; fill: var(--faint);
+  font-family: var(--mono); font-size: .875rem; fill: var(--faint);
   font-variant-numeric: tabular-nums;
 }
 .tp-chart .tp-tick-y { text-anchor: end; }
@@ -583,17 +598,17 @@ input[aria-invalid="true"] { border-color: var(--flag); }
 header.bar,footer.site-foot,.site-menu,.leaf-mark{
   --serif:"Fraunces",Georgia,serif;
   --sans:"Instrument Sans",-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:"Instrument Sans",-apple-system,"Segoe UI",sans-serif;
   --paper:#fcfcfb;
   --fg:#16171a;
   --dim:#5b5f66;
   --line:#dcdde0;
-  --accent:#c2371c;
+  --accent:#16171a;
   --ease:cubic-bezier(.23,1,.32,1);
 }
 footer.site-foot{background:var(--paper)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.bar,:root:not([data-theme="light"]) footer.site-foot,:root:not([data-theme="light"]) .site-menu,:root:not([data-theme="light"]) .leaf-mark{--paper:#111214;--fg:#e9eaec;--dim:#9aa0a8;--line:#292b30;--accent:#f5694b}}
-:root[data-theme="dark"] header.bar,:root[data-theme="dark"] footer.site-foot,:root[data-theme="dark"] .site-menu,:root[data-theme="dark"] .leaf-mark{--paper:#111214;--fg:#e9eaec;--dim:#9aa0a8;--line:#292b30;--accent:#f5694b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.bar,:root:not([data-theme="light"]) footer.site-foot,:root:not([data-theme="light"]) .site-menu,:root:not([data-theme="light"]) .leaf-mark{--paper:#111214;--fg:#e9eaec;--dim:#9aa0a8;--line:#292b30;--accent:#e9eaec}}
+:root[data-theme="dark"] header.bar,:root[data-theme="dark"] footer.site-foot,:root[data-theme="dark"] .site-menu,:root[data-theme="dark"] .leaf-mark{--paper:#111214;--fg:#e9eaec;--dim:#9aa0a8;--line:#292b30;--accent:#e9eaec}
 
 
 
@@ -636,7 +651,7 @@ header.bar .home{flex:none;font-family:var(--serif);font-weight:400;font-size:1.
   text-decoration:none;border:0;color:var(--fg)}
 header.bar .sections{display:none}
 header.bar .sections a{position:relative;display:block;padding:.25rem 0;font-family:var(--mono);
-  font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
+  font-size:.875rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
   text-decoration:none;border:0;color:var(--dim);transition:color .3s ease}
 header.bar .sections a:hover,header.bar .sections a[aria-current]{color:var(--fg)}
 /* the site's one moving object, a pixel under the word */
@@ -661,7 +676,7 @@ html[lang="tr"] .lang-thumb{transform:translateX(100%)}
 html[lang="de"] .lang-thumb{transform:translateX(200%)}
 header.bar .langs button,.site-menu .langs button{position:relative;z-index:1;flex:1 1 0;width:auto;min-width:0;
   height:2.0625rem;min-height:0;margin:0;padding:0;display:inline-flex;align-items:center;justify-content:center;
-  border:0;border-radius:999px;background:none;color:var(--dim);font-family:var(--mono);font-size:.75rem;
+  border:0;border-radius:999px;background:none;color:var(--dim);font-family:var(--mono);font-size:.875rem;
   font-weight:400;line-height:1;letter-spacing:.08em;text-align:center;cursor:pointer;
   transition:color .42s cubic-bezier(.16,1,.3,1)}
 header.bar .langs button:hover,.site-menu .langs button:hover{background:none;border:0;color:var(--fg)}
@@ -709,7 +724,7 @@ html.menu-open body{overflow:hidden}
 .site-menu .menu-mail{display:inline-flex;align-items:center;min-height:2.75rem;font-size:1rem;
   text-decoration:none;border:0;color:var(--fg)}
 .site-menu .menu-marks{display:flex;align-items:center;gap:1rem;margin-top:.5rem}
-.site-menu .menu-legal{display:flex;gap:1.5rem;margin:1rem 0 0;font-family:var(--mono);font-size:.75rem;
+.site-menu .menu-legal{display:flex;gap:1.5rem;margin:1rem 0 0;font-family:var(--mono);font-size:.875rem;
   letter-spacing:.1em;text-transform:uppercase;color:var(--dim);max-width:none}
 .site-menu .menu-legal a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;
   border:0;color:inherit}
@@ -718,7 +733,7 @@ html.menu-open body{overflow:hidden}
    phone cannot go */
 .site-menu .menu-close{position:absolute;top:5.5rem;right:2rem;width:1px;height:1px;overflow:hidden;
   clip-path:inset(50%);padding:0;margin:0;border:0;border-radius:999px;background:var(--fg);color:var(--paper);
-  font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+  font-family:var(--mono);font-size:.875rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
 .site-menu .menu-close:focus{width:auto;height:auto;overflow:visible;clip-path:none;padding:.5rem 1rem}
 .site-menu .mark-a,footer.site-foot .mark-a{display:inline-flex;align-items:center;justify-content:center;
   width:2.75rem;height:2.75rem;color:var(--dim);text-decoration:none;border:0;background:none;
@@ -1045,6 +1060,22 @@ html:not(.js) .menu-toggle,html:not(.js) .langs{display:none}
    Kit.csv       build CSV, copy to clipboard, offer a download
    Kit.toast     brief confirmation line
    ============================================================ */
+
+/* The section's colour. Inside a page of the site the instrument takes that
+   page's hue (a case study is violet, the instruments page teal); opened on
+   its own it takes the hue of the section it is listed under. Same origin,
+   so reading the parent is allowed; a parent that refuses is ignored. */
+(function () {
+  var hue = null;
+  try {
+    if (window.parent !== window) {
+      var m = window.parent.document.querySelector("main[data-hue]");
+      if (m) hue = m.getAttribute("data-hue");
+    }
+  } catch (e) {}
+  if (!hue) hue = /\/run\/(tools\/economics|simea|game)\//.test(location.pathname) ? "magenta" : "teal";
+  document.documentElement.setAttribute("data-hue", hue);
+})();
 
 var Kit = (function () {
   "use strict";
