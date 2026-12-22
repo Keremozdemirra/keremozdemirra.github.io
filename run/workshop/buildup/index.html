@@ -190,14 +190,14 @@ button.tiny { padding: 5px 9px; font-size: 12.5px; box-shadow: none; }
 .rail.right { width: 320px; border-left: 1px solid var(--rule); }
 .grp { padding: 15px 16px; border-bottom: 1px solid var(--rule); }
 .grp:last-child { border-bottom: none; }
-.grp > h2 { font: 700 11px/1.2 var(--ui); text-transform: uppercase; letter-spacing: .13em;
+.grp > h2 { font: 700 12px/1.2 var(--ui); text-transform: uppercase; letter-spacing: .13em;
   color: var(--ink-faint); margin: 0 0 11px; }
 
 .f { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .f:last-child { margin-bottom: 0; }
 .f label { font-size: 14.2px; color: var(--ink-soft); }
 .f .in { display: flex; align-items: baseline; gap: 6px; }
-.f .in span { font-size: 11px; color: var(--ink-faint); width: 30px; }
+.f .in span { font-size: 12px; color: var(--ink-faint); width: 30px; }
 select, input[type=number] {
   font: 500 14.3px/1.3 var(--ui); color: var(--ink); background: var(--rail-sunk);
   border: 1px solid var(--rule-firm); border-radius: 4px; padding: 7px 8px; box-shadow: var(--recess);
@@ -221,7 +221,7 @@ select:focus, input:focus { border-color: var(--key); }
 .layer .brsw { display: flex; align-items: center; gap: 7px; font-size: 12.6px;
   color: var(--ink-soft); margin-top: 7px; cursor: pointer; }
 .layer .brsw input { width: 15px; height: 15px; accent-color: var(--key); }
-.layer .lam { font: 500 11.5px var(--mono); color: var(--ink-faint); margin-top: 5px; }
+.layer .lam { font: 500 12px var(--mono); color: var(--ink-faint); margin-top: 5px; }
 
 /* ── the section ──────────────────────────────────────────────────────── */
 .desk {
@@ -232,16 +232,16 @@ select:focus, input:focus { border-color: var(--key); }
   display: flex; flex-direction: column; align-items: center; gap: 16px;
 }
 .sheetcard { background: var(--sheet); border-radius: 2px; box-shadow: var(--lift-3); padding: 18px; }
-.sheetcard h3 { font: 600 11px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase;
+.sheetcard h3 { font: 600 12px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase;
   color: var(--ink-faint); margin: 0 0 12px; }
 .sheetcard svg { display: block; }
 .lyr { stroke: var(--ink-faint); stroke-width: .8; }
 .brg { fill: var(--timber); stroke: var(--ink-faint); stroke-width: .6; opacity: .9; }
-.lyrlbl { font: 500 10.5px var(--ui); fill: var(--ink); }
-.lyrsub { font: 400 9px var(--mono); fill: var(--ink-faint); }
+.lyrlbl { font: 500 12px var(--ui); fill: var(--ink); }
+.lyrsub { font: 400 12px var(--mono); fill: var(--ink-faint); }
 .tprofile { fill: none; stroke: var(--warm); stroke-width: 2.2; }
 .tdot { fill: var(--warm); }
-.tlbl { font: 500 9.5px var(--mono); fill: var(--ink-soft); }
+.tlbl { font: 500 12px var(--mono); fill: var(--ink-soft); }
 .airline { stroke: var(--ink-faint); stroke-width: .8; stroke-dasharray: 3 3; }
 .dewline { stroke: var(--cool); stroke-width: 1.4; stroke-dasharray: 6 3; }
 .legend { display: flex; gap: 15px; font-size: 14px; color: var(--ink-soft);
@@ -282,7 +282,7 @@ select:focus, input:focus { border-color: var(--key); }
   position: relative; z-index: 3; }
 .m { display: flex; align-items: baseline; gap: 6px; }
 .m b { font-size: 15px; font-weight: 700; }
-.m span { font-size: 10.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .1em; }
+.m span { font-size: 12px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .1em; }
 .caveat { margin-left: auto; font-size: 14px; color: var(--ink-faint); max-width: 44ch; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
@@ -752,7 +752,7 @@ function tint(name) {
 function drawSection(el, r, prof, sc) {
   var totalMm = layers.reduce(function (n, l) { return n + l.d; }, 0) || 1;
   var W = Math.max(280, Math.min($("desk").clientWidth - 80, 700));
-  var H = 300, padL = 46, padR = 44, padT = 22, padB = 34;
+  var H = 300, padL = 54, padR = 54, padT = 22, padB = 34;
   var innerW = W - padL - padR, innerH = H - padT - padB;
   var scale = innerW / totalMm;
 
@@ -770,11 +770,17 @@ function drawSection(el, r, prof, sc) {
       parts.push('<rect class="brg" x="' + x.toFixed(1) + '" y="' + (padT + innerH - bh).toFixed(1) +
         '" width="' + Math.max(0.5, w).toFixed(1) + '" height="' + bh.toFixed(1) + '"/>');
     }
-    if (w > 30) {
-      parts.push('<text class="lyrlbl" x="' + (x + w / 2).toFixed(1) + '" y="' + (padT + 14) +
-        '" text-anchor="middle">' + esc(l.m.split(",")[0]) + '</text>');
-      parts.push('<text class="lyrsub" x="' + (x + w / 2).toFixed(1) + '" y="' + (padT + 26) +
-        '" text-anchor="middle">' + l.d + ' mm</text>');
+    /* a name that does not fit its layer takes a line per word, and a layer
+       too thin for its longest word goes unnamed here: the list names it */
+    var name = l.m.split(",")[0], fits = function (t) { return t.length * 7 < w - 4; };
+    var rows = fits(name) ? [name] : name.split(" ");
+    if (rows.every(fits)) {
+      rows.forEach(function (t, n) {
+        parts.push('<text class="lyrlbl" x="' + (x + w / 2).toFixed(1) + '" y="' + (padT + 14 + n * 14) +
+          '" text-anchor="middle">' + esc(t) + '</text>');
+      });
+      if (fits(l.d + " mm")) parts.push('<text class="lyrsub" x="' + (x + w / 2).toFixed(1) + '" y="' +
+        (padT + 14 + rows.length * 14) + '" text-anchor="middle">' + l.d + ' mm</text>');
     }
     x += w;
   });
@@ -782,8 +788,8 @@ function drawSection(el, r, prof, sc) {
   /* the dew point, and the temperature running through */
   parts.push('<line class="dewline" x1="' + padL + '" y1="' + Y(sc.dewPoint).toFixed(1) +
     '" x2="' + (W - padR) + '" y2="' + Y(sc.dewPoint).toFixed(1) + '"/>');
-  parts.push('<text class="tlbl" x="' + (W - padR + 3) + '" y="' + (Y(sc.dewPoint) + 3).toFixed(1) +
-    '" fill="var(--cool)">dew ' + n2(sc.dewPoint) + '</text>');
+  parts.push('<text class="tlbl" x="' + (W - padR - 5) + '" y="' + (Y(sc.dewPoint) - 6).toFixed(1) +
+    '" text-anchor="end" fill="var(--cool)">dew ' + n2(sc.dewPoint) + '°</text>');
 
   var d = "", px = padL;
   prof.forEach(function (p, i) {
@@ -804,7 +810,7 @@ function drawSection(el, r, prof, sc) {
     '" fill="var(--cool)">' + n2(tOut) + '°</text>');
   parts.push('<text class="lyrsub" x="' + padL + '" y="' + (H - 10) + '">inside</text>');
   parts.push('<text class="lyrsub" x="' + (W - padR) + '" y="' + (H - 10) +
-    '" text-anchor="end">outside · ' + Math.round(totalMm) + ' mm overall</text>');
+    '" text-anchor="end">outside · ' + Math.round(totalMm) + ' mm</text>');
 
   $("section").setAttribute("width", W.toFixed(0));
   $("section").setAttribute("height", H);
