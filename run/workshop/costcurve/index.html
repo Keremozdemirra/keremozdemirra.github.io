@@ -65,20 +65,20 @@
   --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans Condensed", "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --rail: 236px; --margin: 194px;
+  --rail: 268px; --margin: 194px;
 }
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper:#111416; --leaf:#181b1e; --ink:#eceff1; --ink-2:#b8bec4; --ink-3:#9ca3aa;
-    --rule:#2c3034; --rule-2:#4a4f54; --band:#7fd1bd; --band-hot:#a2e0d0; --on-band:#0b1f1b;
-    --pays:#71d0b2; --spend:#8f9ba7; --flag:#f09c74; --flag-bg:#2c1b13;
+    --paper: #111214; --leaf: #18191c; --ink: #e9eaec; --ink-2: #c3c7cd; --ink-3: #9aa0a8;
+    --rule: #292b30; --rule-2: #45484e; --band: #e9eaec; --band-hot: #ffffff; --on-band: #111214;
+    --pays: #e9eaec; --spend: #9aa0a8; --flag: #e9eaec; --flag-bg: #1c1d20;
   }
 }
 @media screen {
   :root[data-theme="dark"] {
-    --paper:#111416; --leaf:#181b1e; --ink:#eceff1; --ink-2:#b8bec4; --ink-3:#9ca3aa;
-    --rule:#2c3034; --rule-2:#4a4f54; --band:#7fd1bd; --band-hot:#a2e0d0; --on-band:#0b1f1b;
-    --pays:#71d0b2; --spend:#8f9ba7; --flag:#f09c74; --flag-bg:#2c1b13;
+    --paper: #111214; --leaf: #18191c; --ink: #e9eaec; --ink-2: #c3c7cd; --ink-3: #9aa0a8;
+    --rule: #292b30; --rule-2: #45484e; --band: #e9eaec; --band-hot: #ffffff; --on-band: #111214;
+    --pays: #e9eaec; --spend: #9aa0a8; --flag: #e9eaec; --flag-bg: #1c1d20;
   }
 }
 
@@ -335,6 +335,16 @@ td.pays { color: var(--pays); }
   .topnav > .ws-back { padding: 0; }
   .topnav > .lnk, .topnav > .btn { flex: 0 0 auto; }
 }
+
+/* Dark view: the page is neutral. A drawing that carries data keeps the
+   paper and the colours of the light view. */
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) figure, :root:not([data-theme="light"]) .legend { --paper: #ffffff; --leaf: #f4f5f3; --ink: #10151a; --ink-2: #4a5560; --ink-3: #636c75; --rule: #dcdfdb; --rule-2: #b9bfb9; --band: #0d2f2a; --band-hot: #0a231f; --on-band: #ffffff; --pays: #1c6b58; --spend: #39424b; --flag: #a2451c; --flag-bg: #fbf1ea; color-scheme: light; color: var(--ink); background: var(--paper); padding: 10px 12px; } }
+@media screen { :root[data-theme="dark"] figure, :root[data-theme="dark"] .legend { --paper: #ffffff; --leaf: #f4f5f3; --ink: #10151a; --ink-2: #4a5560; --ink-3: #636c75; --rule: #dcdfdb; --rule-2: #b9bfb9; --band: #0d2f2a; --band-hot: #0a231f; --on-band: #ffffff; --pays: #1c6b58; --spend: #39424b; --flag: #a2451c; --flag-bg: #fbf1ea; color-scheme: light; color: var(--ink); background: var(--paper); padding: 10px 12px; } }
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rail a.problem .dot { background: transparent; border: 2px solid var(--ink); } }
+@media screen { :root[data-theme="dark"] .rail a.problem .dot { background: transparent; border: 2px solid var(--ink); } }
+/* long German words break inside the contents column instead of running over it */
+.rail a > span { min-width: 0; hyphens: auto; overflow-wrap: break-word; }
+.rail a > .dot { min-width: 7px; }
 </style>
 
 <nav class="topnav">
