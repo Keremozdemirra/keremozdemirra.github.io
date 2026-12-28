@@ -3205,16 +3205,16 @@ var Kit = (function () {
      examples, clearly labelled as examples
      ========================================================= */
 
-  function vExample() {
+  function vExample(silent) {
     S.v.w = 8.15; S.v.g = 2.10;
     S.v.f = [88.2, 100.8, 115.6, 132.6, 152.2].map(function (x) { return { id: nid(), val: x }; });
     Q("#v-w").value = String(S.v.w);
     Q("#v-g").value = String(S.v.g);
     vBuild(); vRender(); write();
-    Kit.toast(T("an-ex-v", "Example loaded: these are example figures and they value nothing."));
+    if (silent !== true) Kit.toast(T("an-ex-v", "Example loaded: these are example figures and they value nothing."));
   }
 
-  function mExample() {
+  function mExample(silent) {
     S.m.unit = "EUR";
     S.m.td = [
       mkAssum("Companies in the universe", 47000, "count"),
@@ -3241,10 +3241,10 @@ var Kit = (function () {
     ];
     Q("#m-unit").value = S.m.unit;
     mBuild(); mRender(); write();
-    Kit.toast(T("an-ex-m", "Example loaded: every figure in it is illustrative and sizes nothing."));
+    if (silent !== true) Kit.toast(T("an-ex-m", "Example loaded: every figure in it is illustrative and sizes nothing."));
   }
 
-  function rExample() {
+  function rExample(silent) {
     S.r.cash = 420000; S.r.fixed = 18000; S.r.perHead = 6200; S.r.heads = 6;
     S.r.h = 36;
     S.r.hires = [
@@ -3254,7 +3254,7 @@ var Kit = (function () {
     S.r.inc = [ mkInc("Signed contracts", 3, null, 9000) ];
     rSyncInputs();
     rBuild(); rRender(); write();
-    Kit.toast(T("an-ex-r", "Example loaded: these are example figures. No company's plan stands behind them."));
+    if (silent !== true) Kit.toast(T("an-ex-r", "Example loaded: these are example figures. No company's plan stands behind them."));
   }
 
   function uExample(e) {
@@ -3420,7 +3420,9 @@ var Kit = (function () {
        the valuation shows how much of the number is the perpetuity, the two
        sizings show the gap between them, the runway names a month. A shared
        link still wins, and each panel keeps its own way back to empty. */
-    if (!restored) { vExample(); mExample(); rExample(); }
+    /* Quietly: the page says the figures are invented beside them, and the
+       toast for it stood over the year fields for as long as it was up. */
+    if (!restored) { vExample(true); mExample(true); rExample(true); }
     rSyncInputs();
     vBuild(); vRender();
     mBuild(); mRender();
